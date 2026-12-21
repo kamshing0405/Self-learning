@@ -217,13 +217,11 @@ certifications:
 
 # 計劃考嘅證書（嚟自 datacenter/certtoget.md，可自行增減）
 planned:
-  - CDCP
-  - CompTIA A+
-  - CompTIA Server+
+  - CCNP
 
 learning:
-  - title: AWS DCO Interview Review
-    desc: Data center operations interview notes
+  - title: Data Center Operations (DCO)
+    desc: Server hardware, fiber, networking and daily operations
     link: /datacenter/00_AWS_DCO_Interview
   - title: Data Center
     desc: Design, cooling, power, cabling, security

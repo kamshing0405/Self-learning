@@ -323,7 +323,7 @@ const slideOf = (i) => slides.value[i] || 0
           </div>
 
           <div v-else key="learning" class="cv-box cv-panel">
-            <div class="cv-grid-2">
+            <div class="cv-learning">
               <a v-for="(n, i) in fm.learning || []" :key="i" class="cv-box cv-card" :href="href(n.link)">
                 <span class="cv-card-text">
                   <span class="cv-card-title">{{ n.title }}</span>
@@ -1110,15 +1110,32 @@ const slideOf = (i) => slides.value[i] || 0
   margin: 0 6px 0 0;
 }
 
-/* ---------- Learning cards ---------- */
+/* ---------- Learning cards: one per row ---------- */
+.cv-learning {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
 .cv-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   padding: 16px 18px;
   text-decoration: none;
   color: var(--vp-c-text-1);
+}
+.cv-learning .cv-card {
+  padding: 22px 24px;
+}
+.cv-learning .cv-card-title {
+  font-size: 17px;
+}
+.cv-learning .cv-card-desc {
+  font-size: 14px;
+}
+.cv-learning .cv-card-arrow {
+  font-size: 18px;
 }
 .cv-card:hover {
   border-color: var(--vp-c-brand-1);
