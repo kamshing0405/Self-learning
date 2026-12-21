@@ -210,12 +210,13 @@ certifications:
   - name: Azure Fundamentals (AZ-900)
     desc: Microsoft Certified
   - name: IT Passport
-    desc: Japan national exam
+    desc: Japan's national IT fundamentals exam (IPA)
   - name: JLPT N2
     desc: Japanese
 
-# 計劃考嘅證書（嚟自 datacenter/certtoget.md，可自行增減）
+# 計劃考嘅證書（同 CV 一致）
 planned:
+  - CCNA (in progress, Feb 2027)
   - CCNP
 
 learning:
