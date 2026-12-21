@@ -1,25 +1,25 @@
 {
-  "hash": "c5f44ca0",
-  "configHash": "818f3ae1",
+  "hash": "3afda50e",
+  "configHash": "64c424fb",
   "lockfileHash": "e8c9b1a9",
-  "browserHash": "faf72815",
+  "browserHash": "124d285d",
   "optimized": {
     "vue": {
       "src": "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "ab513148",
+      "fileHash": "25f3ffc6",
       "needsInterop": false
     },
     "vitepress > @vue/devtools-api": {
       "src": "../../../node_modules/@vue/devtools-api/dist/index.js",
       "file": "vitepress___@vue_devtools-api.js",
-      "fileHash": "5ef91a95",
+      "fileHash": "08d189f2",
       "needsInterop": false
     },
     "vitepress > @vueuse/core": {
       "src": "../../../node_modules/@vueuse/core/index.mjs",
       "file": "vitepress___@vueuse_core.js",
-      "fileHash": "36229571",
+      "fileHash": "0a856a67",
       "needsInterop": false
     }
   },

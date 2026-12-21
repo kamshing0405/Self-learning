@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 600" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="sc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#666"/></marker>
+  </defs>
+  <rect width="820" height="600" rx="25" fill="#ffffff"/>
+  <text x="410" y="36" text-anchor="middle" font-size="18" font-weight="600" fill="#222">How server hardware connects</text>
+
+  <g transform="translate(70,40)">
+    <!-- data network in -->
+    <text x="125" y="26" text-anchor="middle" font-size="13" fill="#444">Data network</text>
+    <line x1="125" y1="38" x2="125" y2="176" stroke="#666" stroke-width="1.5" marker-start="url(#sc-arrow)" marker-end="url(#sc-arrow)"/>
+
+    <!-- chassis -->
+    <rect x="30" y="60" width="620" height="400" rx="20" fill="#fafbfc" stroke="#888" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="44" y="82" font-size="12" fill="#666">Chassis</text>
+
+    <g text-anchor="middle">
+      <!-- RAM -->
+      <rect x="250" y="80" width="180" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+      <text x="340" y="104" font-size="14" font-weight="600" fill="#3C3489">RAM (DIMMs)</text>
+      <text x="340" y="123" font-size="12" fill="#534AB7">Working memory</text>
+      <!-- fans -->
+      <rect x="480" y="80" width="150" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+      <text x="555" y="104" font-size="14" font-weight="600" fill="#2C2C2C">Fans + heatsinks</text>
+      <text x="555" y="123" font-size="12" fill="#5E5E5E">Cooling</text>
+      <!-- CPU -->
+      <rect x="250" y="170" width="180" height="70" rx="8" fill="#FAECE7" stroke="#993C1D"/>
+      <text x="340" y="200" font-size="14" font-weight="600" fill="#712B13">CPU 1 + CPU 2</text>
+      <text x="340" y="220" font-size="12" fill="#993C1D">Runs programs</text>
+      <!-- NIC -->
+      <rect x="50" y="178" width="150" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+      <text x="125" y="202" font-size="14" font-weight="600" fill="#2C2C2C">NIC</text>
+      <text x="125" y="221" font-size="12" fill="#5E5E5E">Network card</text>
+      <!-- RAID / HBA -->
+      <rect x="480" y="178" width="150" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+      <text x="555" y="202" font-size="14" font-weight="600" fill="#085041">RAID card / HBA</text>
+      <text x="555" y="221" font-size="12" fill="#0F6E56">Manages drives</text>
+      <!-- drives -->
+      <rect x="480" y="270" width="150" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+      <text x="555" y="294" font-size="14" font-weight="600" fill="#085041">SSD / HDD</text>
+      <text x="555" y="313" font-size="12" fill="#0F6E56">Stores data</text>
+      <!-- GPU -->
+      <rect x="50" y="270" width="150" height="56" rx="8" fill="#FAECE7" stroke="#993C1D"/>
+      <text x="125" y="294" font-size="14" font-weight="600" fill="#712B13">GPU (optional)</text>
+      <text x="125" y="313" font-size="12" fill="#993C1D">AI, parallel math</text>
+      <!-- PSU -->
+      <rect x="50" y="380" width="150" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B"/>
+      <text x="125" y="404" font-size="14" font-weight="600" fill="#633806">PSU × 2</text>
+      <text x="125" y="423" font-size="12" fill="#854F0B">AC to 12 V DC</text>
+      <!-- VRM -->
+      <rect x="250" y="380" width="180" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B"/>
+      <text x="340" y="404" font-size="14" font-weight="600" fill="#633806">VRM</text>
+      <text x="340" y="423" font-size="12" fill="#854F0B">12 V to about 1 V</text>
+      <!-- BMC -->
+      <rect x="480" y="380" width="150" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+      <text x="555" y="404" font-size="14" font-weight="600" fill="#2C2C2C">BMC</text>
+      <text x="555" y="423" font-size="12" fill="#5E5E5E">Watches everything</text>
+    </g>
+
+    <!-- connections -->
+    <g stroke="#666" stroke-width="1.5" fill="none">
+      <line x1="340" y1="138" x2="340" y2="168" marker-start="url(#sc-arrow)" marker-end="url(#sc-arrow)"/>
+      <line x1="248" y1="210" x2="202" y2="210" marker-end="url(#sc-arrow)"/>
+      <line x1="432" y1="210" x2="478" y2="210" marker-end="url(#sc-arrow)"/>
+      <line x1="555" y1="236" x2="555" y2="268" marker-end="url(#sc-arrow)"/>
+      <path d="M280 242 L280 298 L202 298" marker-end="url(#sc-arrow)"/>
+    </g>
+    <g stroke="#BA7517" stroke-width="1.8" fill="none">
+      <line x1="202" y1="408" x2="248" y2="408" marker-end="url(#sc-arrow)"/>
+      <line x1="340" y1="378" x2="340" y2="244" marker-end="url(#sc-arrow)"/>
+      <line x1="125" y1="494" x2="125" y2="438" marker-end="url(#sc-arrow)"/>
+    </g>
+    <line x1="555" y1="494" x2="555" y2="438" stroke="#666" stroke-width="1.5" stroke-dasharray="4 3" marker-start="url(#sc-arrow)" marker-end="url(#sc-arrow)"/>
+
+    <g font-size="12" fill="#444" text-anchor="middle">
+      <text x="225" y="200">PCIe</text>
+      <text x="455" y="200">PCIe</text>
+      <text x="125" y="512">PDU A / B</text>
+      <text x="555" y="512">Management network</text>
+    </g>
+
+    <!-- legend -->
+    <g font-size="12" fill="#444">
+      <line x1="150" y1="540" x2="180" y2="540" stroke="#666" stroke-width="1.5"/><text x="188" y="544">Data</text>
+      <line x1="250" y1="540" x2="280" y2="540" stroke="#BA7517" stroke-width="1.8"/><text x="288" y="544">Power</text>
+      <line x1="355" y1="540" x2="385" y2="540" stroke="#666" stroke-width="1.5" stroke-dasharray="4 3"/><text x="393" y="544">Management (out-of-band)</text>
+    </g>
+  </g>
+</svg>

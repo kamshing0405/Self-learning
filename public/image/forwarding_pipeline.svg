@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="820" height="230" rx="25" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <text x="410" y="32" text-anchor="middle" font-size="18" font-weight="600" fill="#222">Router Forwarding Pipeline</text>
+
+  <!-- Packet in -->
+  <text x="30" y="128" font-size="13" fill="#555">packet</text>
+  <text x="38" y="144" font-size="13" fill="#555">in</text>
+  <line x1="75" y1="132" x2="100" y2="132" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 1 PHY -->
+  <rect x="102" y="92" width="100" height="80" rx="10" fill="#e8f1fb" stroke="#4a7fc1" stroke-width="2"/>
+  <text x="152" y="125" text-anchor="middle" font-size="16" font-weight="600" fill="#1f3f66">1. PHY</text>
+  <text x="152" y="146" text-anchor="middle" font-size="11" fill="#333">signal → bits</text>
+  <line x1="202" y1="132" x2="227" y2="132" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2 MAC -->
+  <rect x="229" y="92" width="100" height="80" rx="10" fill="#e8f1fb" stroke="#4a7fc1" stroke-width="2"/>
+  <text x="279" y="125" text-anchor="middle" font-size="16" font-weight="600" fill="#1f3f66">2. MAC</text>
+  <text x="279" y="146" text-anchor="middle" font-size="11" fill="#333">link layer</text>
+  <line x1="329" y1="132" x2="354" y2="132" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 3 Forwarding -->
+  <rect x="356" y="58" width="280" height="148" rx="12" fill="#fff6e5" stroke="#d98c1f" stroke-width="2"/>
+  <text x="496" y="84" text-anchor="middle" font-size="16" font-weight="600" fill="#7a4a00">3. Forwarding</text>
+  <rect x="370" y="100" width="76" height="62" rx="8" fill="#ffffff" stroke="#d98c1f"/>
+  <text x="408" y="128" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a00">Parse</text>
+  <text x="408" y="146" text-anchor="middle" font-size="10" fill="#333">read header</text>
+  <line x1="446" y1="131" x2="456" y2="131" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="458" y="100" width="76" height="62" rx="8" fill="#ffffff" stroke="#d98c1f"/>
+  <text x="496" y="128" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a00">Lookup</text>
+  <text x="496" y="146" text-anchor="middle" font-size="10" fill="#333">table / trie</text>
+  <line x1="534" y1="131" x2="544" y2="131" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="546" y="100" width="76" height="62" rx="8" fill="#ffffff" stroke="#d98c1f"/>
+  <text x="584" y="128" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4a00">Actions</text>
+  <text x="584" y="146" text-anchor="middle" font-size="10" fill="#333">TTL, checksum</text>
+  <text x="496" y="190" text-anchor="middle" font-size="11" fill="#555">data plane · nanosecond time scale</text>
+  <line x1="636" y1="132" x2="661" y2="132" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4 Queuing -->
+  <rect x="663" y="92" width="100" height="80" rx="10" fill="#eaf6ec" stroke="#3f9a52" stroke-width="2"/>
+  <text x="713" y="125" text-anchor="middle" font-size="16" font-weight="600" fill="#1f5a2c">4. Queuing</text>
+  <text x="713" y="146" text-anchor="middle" font-size="11" fill="#333">buffer → out port</text>
+  <line x1="763" y1="132" x2="800" y2="132" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

@@ -152,3 +152,21 @@
   z-index: 999 !important;
   position: absolute !important;
 }
+
+/**
+ * Home page (index.md -> pageClass: cv-home)
+ * Cool grey page with white cards; other pages keep the default background.
+ * -------------------------------------------------------------------------- */
+
+.cv-home {
+  --vp-c-bg: #f5f6fa;
+  --cv-card: #ffffff;
+  --cv-card-border: #e6e8f0;
+  --vp-nav-bg-color: var(--vp-c-bg);
+  background: var(--vp-c-bg);
+}
+.dark .cv-home {
+  --vp-c-bg: #14151b;
+  --cv-card: #1c1e26;
+  --cv-card-border: #2a2d38;
+}

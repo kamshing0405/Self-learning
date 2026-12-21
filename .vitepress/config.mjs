@@ -2,16 +2,30 @@ import { defineConfig } from "vitepress";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: "Data Centre Learning",
-  description: "Data Centre Knowledge Base",
+  title: "Keith Yuen.",
+  description: "My self-profile and self-learning journey.",
   lang: "en",
   base: "/Self-learning/",
+  // Private notes: kept in the repo but not built into the site
+  srcExclude: ["datacenter/00.1_InterviewMemo.md"],
 
   themeConfig: {
+    // text shown top-left in the nav bar (browser tab title stays "Keith Yuen.")
+    siteTitle: "Home",
     nav: [
-      { text: "Home", link: "/" },
-      { text: "Data Centre", link: "/datacentre/01_Listoflearning" },
-      { text: "Google IT Support", link: "/googleitsupport/01_IntrotoIT" },
+      {
+        text: "Data Center",
+        items: [
+          {
+            text: "Operations (DCO)",
+            link: "/datacenter/00_AWS_DCO_Interview",
+          },
+          {
+            text: "Infrastructure (DCEO)",
+            link: "/datacenter/02_Whatisdatacenter",
+          },
+        ],
+      },
       {
         text: "Network",
         items: [
@@ -63,56 +77,123 @@ export default defineConfig({
           ],
         },
       ],
-      "/datacentre/": [
+      "/datacenter/": [
+        // Both groups live in /datacenter/, so the sidebar shows them together
         {
-          text: "Data Centre",
+          text: "Operations (DCO)",
+          collapsed: false,
           items: [
-            { text: "List of learning", link: "/datacentre/01_Listoflearning" },
+            {
+              text: "Overview",
+              link: "/datacenter/00_AWS_DCO_Interview",
+            },
+            {
+              text: "Server Hardware",
+              collapsed: false,
+              items: [
+                { text: "Server Anatomy", link: "/datacenter/server-hardware/01_ServerAnatomy" },
+                { text: "ESD & Safety", link: "/datacenter/server-hardware/02_ESDSafety" },
+                { text: "CPU", link: "/datacenter/server-hardware/03_CPU" },
+                { text: "Memory (RAM)", link: "/datacenter/server-hardware/04_Memory" },
+                { text: "Storage", link: "/datacenter/server-hardware/05_Storage" },
+                { text: "RAID", link: "/datacenter/server-hardware/06_RAID" },
+                { text: "Power Supply (PSU)", link: "/datacenter/server-hardware/07_PowerSupply" },
+                { text: "Motherboard & BMC", link: "/datacenter/server-hardware/08_MotherboardBMC" },
+                { text: "NIC", link: "/datacenter/server-hardware/09_NIC" },
+                { text: "Boot Process", link: "/datacenter/server-hardware/10_BootProcess" },
+                { text: "Troubleshooting", link: "/datacenter/server-hardware/11_Troubleshooting" },
+              ],
+            },
+            {
+              text: "Fiber & Optics",
+              collapsed: false,
+              items: [
+                { text: "Fiber Basics", link: "/datacenter/fiber-optics/01_FiberBasics" },
+                { text: "Connectors & Polarity", link: "/datacenter/fiber-optics/02_ConnectorsPolarity" },
+                { text: "Transceivers", link: "/datacenter/fiber-optics/03_Transceivers" },
+                { text: "Test Equipment", link: "/datacenter/fiber-optics/04_TestEquipment" },
+                { text: "Cleaning & Inspection", link: "/datacenter/fiber-optics/05_CleaningInspection" },
+                { text: "Loss Budget", link: "/datacenter/fiber-optics/06_LossBudget" },
+                { text: "Troubleshooting", link: "/datacenter/fiber-optics/07_Troubleshooting" },
+              ],
+            },
+          ],
+        },
+        {
+          text: "Infrastructure (DCEO)",
+          collapsed: false,
+          items: [
             {
               text: "What is data center",
-              link: "/datacentre/02_Whatisdatacentre",
+              link: "/datacenter/02_Whatisdatacenter",
             },
             {
               text: "Building design",
-              link: "/datacentre/03_DataCentreDesign",
+              link: "/datacenter/03_DataCenterDesign",
             },
-            { text: "Cooling", link: "/datacentre/04_Cooling" },
             {
-              text: "Cooling concept",
-              link: "/datacentre/04.01_Coolingconcept",
+              text: "Cooling System",
+              items: [
+                { text: "Basic Concepts", link: "/datacenter/04_Cooling" },
+                {
+                  text: "Data Center Cooling",
+                  link: "/datacenter/04.01_Coolingconcept",
+                },
+              ],
             },
-            { text: "Cabling", link: "/datacentre/05_Cabling" },
+            { text: "Cabling", link: "/datacenter/05_Cabling" },
             {
               text: "Power",
               items: [
                 {
                   text: "Electrical concepts",
-                  link: "/datacentre/06.1_Electrical",
+                  link: "/datacenter/06.1_Electrical",
                 },
                 {
                   text: "Power Distribution",
-                  link: "/datacentre/06.2_PowerDistributionhierarchy",
+                  link: "/datacenter/06.2_PowerDistributionhierarchy",
                 },
               ],
             },
-            { text: "Standard", link: "/datacentre/07_Standard" },
+            { text: "Standard", link: "/datacenter/07_Standard" },
             {
               text: "Physical security",
-              link: "/datacentre/08_PyhsicalSecurity",
+              link: "/datacenter/08_PhysicalSecurity",
             },
             {
-              text: "Problems may face",
-              link: "/datacentre/09_Problemmayface",
+              text: "Rack Design",
+              link: "/datacenter/09_rackdesign",
             },
-            { text: "Floor Design", link: "/datacentre/10_floordesign" },
-            { text: "Ceiling Design", link: "/datacentre/11_ceilingdesign" },
+            { text: "Floor Design", link: "/datacenter/10_floordesign" },
+            { text: "Ceiling Design", link: "/datacenter/11_ceilingdesign" },
+            { text: "Grounding Design", link: "/datacenter/12_Groundingdesign" },
+            { text: "Fire Protection", link: "/datacenter/13_Fireprotection" },
+            { text: "Lighting", link: "/datacenter/light" },
+          ],
+        },
+      ],
+      "/infosec/": [
+        {
+          text: "情報セキュリティマネジメント試験",
+          items: [
+            { text: "試験概要", link: "/infosec/00_Overview" },
             {
-              text: "Grounding Design",
-              link: "/datacentre/12_Groundingdesign",
+              text: "情報セキュリティの基礎",
+              link: "/infosec/01_SecurityBasics",
             },
-            { text: "Fire Protection", link: "/datacentre/13_Fireprotection" },
-            { text: "Lighting", link: "/datacentre/light" },
-            { text: "Certs to get", link: "/datacentre/certtoget" },
+            { text: "脅威と攻撃手法", link: "/infosec/02_ThreatsAndAttacks" },
+            {
+              text: "情報セキュリティ管理",
+              link: "/infosec/03_SecurityManagement",
+            },
+            {
+              text: "情報セキュリティ対策技術",
+              link: "/infosec/04_SecurityTechnology",
+            },
+            {
+              text: "関連法規・基準・組織",
+              link: "/infosec/05_LawsAndStandards",
+            },
           ],
         },
       ],
@@ -134,7 +215,11 @@ export default defineConfig({
       ],
     },
     socialLinks: [
-      { icon: "github", link: "https://github.com/vuejs/vitepress" },
+      { icon: "github", link: "https://github.com/kamshing0405" },
     ],
+    // VitePress shows this on pages without a sidebar (e.g. the homepage)
+    footer: {
+      message: "© 2026 Yuen Kam Shing (Keith) · Built with VitePress",
+    },
   },
 });

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="820" height="300" rx="25" fill="#ffffff"/>
+  <text x="410" y="36" text-anchor="middle" font-size="18" font-weight="600" fill="#222">Rear of a rack server (hot aisle)</text>
+
+  <!-- chassis -->
+  <rect x="30" y="60" width="760" height="110" rx="6" fill="#f6f7f9" stroke="#555" stroke-width="2"/>
+
+  <!-- PSU 1 -->
+  <rect x="46" y="72" width="130" height="86" rx="4" fill="#fdf1dc" stroke="#c98a1b" stroke-width="2"/>
+  <text x="96" y="96" text-anchor="middle" font-size="15" font-weight="600" fill="#6b4508">PSU 1</text>
+  <rect x="70" y="112" width="40" height="28" rx="4" fill="#fff" stroke="#6b4508" stroke-width="1.5"/>
+  <text x="90" y="130" text-anchor="middle" font-size="10" fill="#6b4508">C14</text>
+  <circle cx="150" cy="126" r="6" fill="#3fae5a"/>
+
+  <!-- PSU 2 -->
+  <rect x="186" y="72" width="130" height="86" rx="4" fill="#fdf1dc" stroke="#c98a1b" stroke-width="2"/>
+  <text x="236" y="96" text-anchor="middle" font-size="15" font-weight="600" fill="#6b4508">PSU 2</text>
+  <rect x="210" y="112" width="40" height="28" rx="4" fill="#fff" stroke="#6b4508" stroke-width="1.5"/>
+  <text x="230" y="130" text-anchor="middle" font-size="10" fill="#6b4508">C14</text>
+  <circle cx="290" cy="126" r="6" fill="#3fae5a"/>
+
+  <!-- NIC -->
+  <rect x="340" y="72" width="130" height="86" rx="4" fill="#e1f5ee" stroke="#1d9e75" stroke-width="2"/>
+  <text x="405" y="96" text-anchor="middle" font-size="15" font-weight="600" fill="#085041">NIC</text>
+  <rect x="358" y="114" width="40" height="22" rx="2" fill="#fff" stroke="#085041" stroke-width="1.5"/>
+  <rect x="412" y="114" width="40" height="22" rx="2" fill="#fff" stroke="#085041" stroke-width="1.5"/>
+  <circle cx="364" cy="146" r="3" fill="#3fae5a"/><circle cx="418" cy="146" r="3" fill="#3fae5a"/>
+
+  <!-- BMC -->
+  <rect x="490" y="72" width="80" height="86" rx="4" fill="#eeedfe" stroke="#534ab7" stroke-width="2"/>
+  <text x="530" y="96" text-anchor="middle" font-size="15" font-weight="600" fill="#3c3489">BMC</text>
+  <rect x="515" y="112" width="30" height="26" rx="2" fill="#fff" stroke="#3c3489" stroke-width="1.5"/>
+
+  <!-- PCIe slots -->
+  <rect x="590" y="72" width="130" height="86" rx="4" fill="#efefef" stroke="#878787" stroke-width="2"/>
+  <text x="655" y="96" text-anchor="middle" font-size="15" font-weight="600" fill="#444">PCIe</text>
+  <rect x="608" y="108" width="44" height="40" rx="2" fill="#fff" stroke="#444" stroke-width="1.5"/>
+  <rect x="660" y="108" width="44" height="40" rx="2" fill="#dcdcdc" stroke="#878787" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="682" y="131" text-anchor="middle" font-size="9" fill="#666">blank</text>
+
+  <!-- UID -->
+  <circle cx="755" cy="104" r="11" fill="#2f7fd8"/>
+
+  <!-- what plugs in -->
+  <g font-size="13" fill="#333" text-anchor="middle">
+    <text x="111" y="196">Power cord → PDU A</text>
+    <text x="251" y="196">Power cord → PDU B</text>
+    <text x="405" y="196">Data network</text>
+    <text x="530" y="196">Management</text>
+    <text x="655" y="196">GPU / NIC / RAID</text>
+    <text x="755" y="196">UID / Locate</text>
+  </g>
+  <g font-size="11" fill="#777" text-anchor="middle">
+    <text x="181" y="216">redundant (1+1), hot-swap</text>
+    <text x="405" y="216">SFP28 / QSFP28 / RJ45</text>
+    <text x="530" y="216">out-of-band</text>
+    <text x="655" y="216">empty slot = blank plate</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="12" fill="#555">
+    <circle cx="50" cy="272" r="5" fill="#3fae5a"/><text x="62" y="276">green = OK / link</text>
+    <text x="200" y="276">PSU LED: amber = fault, off = no input power</text>
+    <circle cx="500" cy="272" r="6" fill="#2f7fd8"/><text x="513" y="276">blue = locate (UID)</text>
+    <text x="790" y="276" text-anchor="end" fill="#888">Layout varies by vendor</text>
+  </g>
+</svg>

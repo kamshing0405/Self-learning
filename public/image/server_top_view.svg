@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 700" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="tv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E24B4A"/></marker>
+  </defs>
+  <rect width="820" height="700" rx="25" fill="#ffffff"/>
+  <text x="410" y="36" text-anchor="middle" font-size="18" font-weight="600" fill="#222">Inside a rack server (top view, lid off)</text>
+
+  <g transform="translate(60,30)">
+    <text x="340" y="48" text-anchor="middle" font-size="13" fill="#666">Rear (hot aisle): cables plug in here</text>
+    <rect x="36" y="62" width="608" height="494" rx="10" fill="#fafbfc" stroke="#555" stroke-width="1.5"/>
+
+    <!-- rear row -->
+    <g font-size="12" text-anchor="middle">
+      <rect x="50" y="72" width="85" height="54" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+      <text x="92" y="95" font-size="14" font-weight="600" fill="#633806">PSU 1</text><text x="92" y="113" fill="#854F0B">Feed A</text>
+      <rect x="143" y="72" width="85" height="54" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+      <text x="185" y="95" font-size="14" font-weight="600" fill="#633806">PSU 2</text><text x="185" y="113" fill="#854F0B">Feed B</text>
+      <rect x="238" y="72" width="210" height="54" rx="6" fill="#EFEFEF" stroke="#5E5E5E"/>
+      <text x="343" y="95" font-size="14" font-weight="600" fill="#2C2C2C">PCIe risers</text><text x="343" y="113" fill="#5E5E5E">RAID card, GPU, extra NIC</text>
+      <rect x="456" y="72" width="80" height="54" rx="6" fill="#EFEFEF" stroke="#5E5E5E"/>
+      <text x="496" y="95" font-size="14" font-weight="600" fill="#2C2C2C">OCP NIC</text><text x="496" y="113" fill="#5E5E5E">Network</text>
+      <rect x="544" y="72" width="86" height="54" rx="6" fill="#EFEFEF" stroke="#5E5E5E"/>
+      <text x="587" y="95" font-size="14" font-weight="600" fill="#2C2C2C">Rear I/O</text><text x="587" y="113" fill="#5E5E5E">BMC port</text>
+    </g>
+
+    <!-- motherboard -->
+    <rect x="44" y="134" width="592" height="262" rx="8" fill="none" stroke="#3B6D11" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="626" y="156" text-anchor="end" font-size="12" fill="#3B6D11">Motherboard</text>
+    <g font-size="12" text-anchor="middle">
+      <rect x="54" y="142" width="120" height="48" rx="6" fill="#EFEFEF" stroke="#5E5E5E"/>
+      <text x="114" y="162" font-size="14" font-weight="600" fill="#2C2C2C">BMC chip</text><text x="114" y="180" fill="#5E5E5E">iDRAC / iLO</text>
+      <rect x="184" y="142" width="120" height="48" rx="6" fill="#E1F5EE" stroke="#0F6E56"/>
+      <text x="244" y="162" font-size="14" font-weight="600" fill="#085041">M.2 SSD</text><text x="244" y="180" fill="#0F6E56">OS boot drive</text>
+      <rect x="314" y="142" width="120" height="48" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+      <text x="374" y="162" font-size="14" font-weight="600" fill="#633806">VRM</text><text x="374" y="180" fill="#854F0B">CPU power</text>
+    </g>
+
+    <!-- DIMM banks -->
+    <g fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8">
+      <rect x="55" y="210" width="6" height="150" rx="1"/><rect x="64" y="210" width="6" height="150" rx="1"/><rect x="73" y="210" width="6" height="150" rx="1"/><rect x="82" y="210" width="6" height="150" rx="1"/><rect x="91" y="210" width="6" height="150" rx="1"/><rect x="100" y="210" width="6" height="150" rx="1"/><rect x="109" y="210" width="6" height="150" rx="1"/><rect x="118" y="210" width="6" height="150" rx="1"/>
+      <rect x="237" y="210" width="6" height="150" rx="1"/><rect x="246" y="210" width="6" height="150" rx="1"/><rect x="255" y="210" width="6" height="150" rx="1"/><rect x="264" y="210" width="6" height="150" rx="1"/><rect x="273" y="210" width="6" height="150" rx="1"/><rect x="282" y="210" width="6" height="150" rx="1"/><rect x="291" y="210" width="6" height="150" rx="1"/><rect x="300" y="210" width="6" height="150" rx="1"/>
+      <rect x="374" y="210" width="6" height="150" rx="1"/><rect x="383" y="210" width="6" height="150" rx="1"/><rect x="392" y="210" width="6" height="150" rx="1"/><rect x="401" y="210" width="6" height="150" rx="1"/><rect x="410" y="210" width="6" height="150" rx="1"/><rect x="419" y="210" width="6" height="150" rx="1"/><rect x="428" y="210" width="6" height="150" rx="1"/><rect x="437" y="210" width="6" height="150" rx="1"/>
+      <rect x="556" y="210" width="6" height="150" rx="1"/><rect x="565" y="210" width="6" height="150" rx="1"/><rect x="574" y="210" width="6" height="150" rx="1"/><rect x="583" y="210" width="6" height="150" rx="1"/><rect x="592" y="210" width="6" height="150" rx="1"/><rect x="601" y="210" width="6" height="150" rx="1"/><rect x="610" y="210" width="6" height="150" rx="1"/><rect x="619" y="210" width="6" height="150" rx="1"/>
+    </g>
+    <g font-size="12" fill="#534AB7" text-anchor="middle">
+      <text x="90" y="380">DIMMs (CPU 1)</text><text x="271" y="380">DIMMs (CPU 1)</text>
+      <text x="408" y="380">DIMMs (CPU 2)</text><text x="590" y="380">DIMMs (CPU 2)</text>
+    </g>
+
+    <!-- CPUs -->
+    <g text-anchor="middle">
+      <rect x="137" y="240" width="90" height="90" rx="6" fill="#FAECE7" stroke="#993C1D"/>
+      <text x="182" y="281" font-size="14" font-weight="600" fill="#712B13">CPU 1</text><text x="182" y="299" font-size="12" fill="#993C1D">+ heatsink</text>
+      <rect x="456" y="240" width="90" height="90" rx="6" fill="#FAECE7" stroke="#993C1D"/>
+      <text x="501" y="281" font-size="14" font-weight="600" fill="#712B13">CPU 2</text><text x="501" y="299" font-size="12" fill="#993C1D">+ heatsink</text>
+    </g>
+
+    <!-- fans -->
+    <rect x="44" y="404" width="592" height="40" rx="6" fill="#f3f4f6" stroke="#8a8f98"/>
+    <g fill="none" stroke="#555" stroke-width="1.2">
+      <circle cx="95" cy="424" r="15"/><circle cx="195" cy="424" r="15"/><circle cx="295" cy="424" r="15"/><circle cx="395" cy="424" r="15"/><circle cx="495" cy="424" r="15"/><circle cx="595" cy="424" r="15"/>
+    </g>
+    <text x="145" y="428" text-anchor="middle" font-size="12" fill="#444">Fans</text>
+
+    <!-- backplane -->
+    <rect x="44" y="452" width="592" height="20" rx="4" fill="#EFEFEF" stroke="#5E5E5E"/>
+    <text x="340" y="466" text-anchor="middle" font-size="12" fill="#444">Drive backplane</text>
+
+    <!-- drives -->
+    <g fill="#E1F5EE" stroke="#0F6E56">
+      <rect x="48" y="480" width="52" height="66" rx="4"/><rect x="107" y="480" width="52" height="66" rx="4"/><rect x="166" y="480" width="52" height="66" rx="4"/><rect x="225" y="480" width="52" height="66" rx="4"/><rect x="284" y="480" width="52" height="66" rx="4"/><rect x="343" y="480" width="52" height="66" rx="4"/><rect x="402" y="480" width="52" height="66" rx="4"/><rect x="461" y="480" width="52" height="66" rx="4"/><rect x="520" y="480" width="52" height="66" rx="4"/><rect x="579" y="480" width="52" height="66" rx="4"/>
+    </g>
+    <g font-size="12" fill="#085041" text-anchor="middle">
+      <text x="74" y="517">0</text><text x="133" y="517">1</text><text x="192" y="517">2</text><text x="251" y="517">3</text><text x="310" y="517">4</text><text x="369" y="517">5</text><text x="428" y="517">6</text><text x="487" y="517">7</text><text x="546" y="517">8</text><text x="605" y="517">9</text>
+    </g>
+    <text x="340" y="578" text-anchor="middle" font-size="13" fill="#666">Front (cold aisle): hot-swap drive bays</text>
+
+    <!-- airflow -->
+    <line x1="672" y1="540" x2="672" y2="80" stroke="#E24B4A" stroke-width="2" marker-end="url(#tv-arrow)"/>
+    <text x="672" y="560" text-anchor="middle" font-size="12" fill="#A32D2D">Airflow</text>
+
+    <!-- legend -->
+    <g font-size="12" fill="#444">
+      <rect x="90" y="602" width="12" height="12" rx="2" fill="#FAECE7" stroke="#993C1D"/><text x="108" y="612">CPU</text>
+      <rect x="160" y="602" width="12" height="12" rx="2" fill="#EEEDFE" stroke="#534AB7"/><text x="178" y="612">Memory</text>
+      <rect x="248" y="602" width="12" height="12" rx="2" fill="#E1F5EE" stroke="#0F6E56"/><text x="266" y="612">Storage</text>
+      <rect x="338" y="602" width="12" height="12" rx="2" fill="#FAEEDA" stroke="#854F0B"/><text x="356" y="612">Power</text>
+      <rect x="416" y="602" width="12" height="12" rx="2" fill="#EFEFEF" stroke="#5E5E5E"/><text x="434" y="612">I/O, management, cooling</text>
+      <text x="340" y="640" text-anchor="middle" fill="#888">Layout varies by vendor</text>
+    </g>
+  </g>
+</svg>
