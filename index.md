@@ -33,7 +33,6 @@ profile:
   # Download CV 按鈕（主按鈕）。PDF 未放好之前 cvPending: true，按鈕會顯示「Coming soon」而且撳唔到。
   # 補 CV：將 PDF 放入 public/cv/（檔名同下面一致），再刪走 cvPending 嗰行。
   cv: /cv/Yuen-Kam-Shing-CV.pdf
-  cvPending: true
   skills:
     technical:
       - Networking
