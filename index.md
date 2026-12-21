@@ -84,8 +84,8 @@ timeline:
         text: Studying IT Master Degree
       - type: job
         text: Farmer (Half-year)
-      - type: learning
-        text: Short-term Japanese lessons
+      - type: life
+        text: New journey in Japan and learning Japanese
   - year: 2024
     items:
       - type: job
