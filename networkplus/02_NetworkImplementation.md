@@ -22,7 +22,7 @@ Routing is the process of `selecting paths` in a network along which to send net
 | OSPF                                  | `Link` state / `Cost` / Unlimited hops               | Unlimited / Open / VLSM            | IPv4 / Scalability / Quick / Large Enterprise Network / OSPF area - A logical division of the OSPF network / ECMP |
 |                                       |                                                      |                                    | OSPF area - A logical division of the OSPF network / ECMP                                                         |
 | EIGRP                                 | `Hybrid` / Composite (`bandwidth + delay`)           | `Cisco`/ `DUAL` /                  | Automatic summarization                                                                                           |
-|                                       | Minizes bandwidth / Unlimited hops                   |                                    |                                                                                                                   |
+|                                       | Minimizes bandwidth / Unlimited hops                   |                                    |                                                                                                                   |
 
 #### Concept for routing
 
@@ -30,7 +30,7 @@ Routing is the process of `selecting paths` in a network along which to send net
 | --------------------------- | ------------------------------------------------------------------------------------------------- |
 | Administrative Distance     | Learn and determine the trustworthiness of routes / `lowest` administrative distance is preferred |
 | `Exterior` Gateway Protocol | BGP(EGP)                                                                                          |
-| `Interior` Gateway Protocol | RIP / OSPF / EIGPR / IS-IS(IGP)                                                                   |
+| `Interior` Gateway Protocol | RIP / OSPF / EIGRP / IS-IS(IGP)                                                                   |
 | Classless routing protocol  | RIPv2 / EIGRP / OSPF / IS-IS / BGP                                                                |
 | Route poisoning             | Configure the routers to advertise failed routes with the addition of an infinite metric          |
 
@@ -97,7 +97,7 @@ Routing is the process of `selecting paths` in a network along which to send net
 | Setting                                  | Description                                                                                           |
 | ---------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `802.1Q` tagging                         | Standard for VLAN tagging on trunk links / used by bridges and switches in handling such frame        |
-| `Native VLAN`                            | Default VLAN / Handle untagged `VLAN` on a `trunk port` (on an 802.1Q)                                |
+| `Native VLAN`                            | Default VLAN / Handle untagged `traffic` on a `trunk port` (on an 802.1Q)                                |
 | Voice VLAN                               | Prioritize and separate voice traffic / QoS for voice over IP(VoIP)                                   |
 | Link Aggregation Control Protocol (LACP) | Redundancy / Single logical link with more bandwidth / Combining multiple physical links              |
 |                                          | Hashing algorithm -> Determines how `outbound traffic` is distributed across the aggregated links     |
@@ -111,7 +111,8 @@ Routing is the process of `selecting paths` in a network along which to send net
 | STP            | Prevents network loop                                                |
 |                | One Designated Port is allowed per network segment in STP            |
 | Root bridge    | lowest Bridge ID wins / Bridge Priority + MAC Address                |
-| Port roles     | Blocking → Listening → Learning → Forwarding                         |
+| Port states    | Blocking → Listening → Learning → Forwarding (802.1D)                |
+| Port roles     | Root / Designated / Alternate / Backup                               |
 |                | blocked - does not forward user traffic but listens for STP messages |
 | Alternate Port | Blocking / secondary path                                            |
 |                | Can create redundant paths through the network                       |
@@ -142,7 +143,7 @@ Routing is the process of `selecting paths` in a network along which to send net
 | --------------- | ---------------------------------------------------------------------------------------------- |
 | 2.4 GHz         | Longer range, more `interference`, 3 non-overlapping channels -> 1, 6, 11                      |
 | 5 GHz           | Faster speeds, shorter range, more channels                                                    |
-| 6 GHz           | Wi-Fi 6E only, least congested                                                                 |
+| 6 GHz           | Wi-Fi 6E / Wi-Fi 7, least congested                                                                |
 | Band steering   | Automatically allocate devices between the 2.4GHz and 5GHz bands                               |
 | Channel Bonding | Create a wider channel by merging two or more neighboring channels / increase channel `widths` |
 
@@ -154,7 +155,7 @@ Routing is the process of `selecting paths` in a network along which to send net
 | 802.11b    | 2.4 GHz         | `11` Mbps  | Early 2.4 GHz, long range                           |
 | 802.11g    | 2.4 GHz         | `54` Mbps  | Backward compatible with 802.11b                    |
 | `802.11n`  | 2.4 / 5 GHz     | `600` Mbps | Introduced `MIMO`                                   |
-| `802.11ac` | 2.4 /`5` GHz    | 3.5 Gbps   | `MU-MIMO`, beamforming                              |
+| `802.11ac` | `5` GHz only    | 3.5 Gbps   | `MU-MIMO`, beamforming                              |
 | 802.11ax   | 2.4 / 5 / 6 GHz | 9.6 Gbps   | OFDMA, better in dense environments                 |
 | 802.11be   | 2.4 / 5 / 6 GHz | 46 Gbps    | Multi-Link Operation (MLO)                          |
 | 802.11h    |                 |            | Dynamic Frequency Selection(more time needed) / TPC |
@@ -165,7 +166,7 @@ Routing is the process of `selecting paths` in a network along which to send net
 
 | Term                                    | Description                                                                                                                          |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| SSID                                    | Name tassigned to a wireless network                                                                                                 |
+| SSID                                    | Name assigned to a wireless network                                                                                                 |
 | Basic Service Set Identifier (BSSID)    | `Unique identifier` that serves as the MAC address for a wireless AP                                                                 |
 | Extended Service Set Identifier (ESSID) | Name covering multiple APs / allow wireless devices to roam seamlessly between different access points without needing to reconnect. |
 | BSS                                     | Group of wireless devices operating with the same Access Point                                                                       |
@@ -175,7 +176,7 @@ Routing is the process of `selecting paths` in a network along which to send net
 
 | Type           | Description                                                                                                             |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Infrastructure | Clients connect through an `AP` / common type of network fpr residential and commercial                                 |
+| Infrastructure | Clients connect through an `AP` / common type of network for residential and commercial                                 |
 | Ad hoc         | Direct peer-to-peer between devices / `no AP` / no internet access                                                      |
 | Mesh           | APs connect wirelessly to each other                                                                                    |
 | Point to point | Directional link between two buildings/locations                                                                        |
@@ -186,11 +187,10 @@ Routing is the process of `selecting paths` in a network along which to send net
 
 | Protocol | Security Level                                                                                                |
 | -------- | ------------------------------------------------------------------------------------------------------------- |
-| WEP      | Uses `pre-shared key` / 24 bit                                                                                |
+| WEP      | Uses `pre-shared key` / 24-bit IV                                                                               |
 | `WPS`    | Push-button / Easy device pairing via `PIN` / brute-force attack (11,000 combinations)                        |
 | WPA      | Use `TKIP`                                                                                                    |
-| WPA2     | Use `CCMP` or `AES` / Personal mode -> PSK / Enterprise -> centralized auth                                   |
-|          | RSA and ECC - Asymmetric encryption algorithms                                                                |
+| WPA2     | Use `CCMP` (AES-based) / Personal mode -> PSK / Enterprise -> centralized auth                                   |
 | WPA3     | `SAE` / against offline dictionary attacks                                                                    |
 |          | WPA2-PSK and WPA3-SAE do not utilize digital certificates / rely on pre-shared keys or password-based methods |
 
@@ -199,14 +199,14 @@ Routing is the process of `selecting paths` in a network along which to send net
 | Networks        | Description                                                                                              |
 | --------------- | -------------------------------------------------------------------------------------------------------- |
 | Guest           | Separate access networks that allow visitors limited internet                                            |
-| Captive portals | user must go to specific`web page` / rely on 802.1x (`RADIUS`) / HTTP or DNS redirect / no DHCP redirect |
+| Captive portals | user must go to specific `web page` / web-based login (not 802.1X; may use RADIUS behind it) / HTTP or DNS redirect |
 
 ### Authentication in Wireless Networks
 
 | Type                               | Description                                       |
 | ---------------------------------- | ------------------------------------------------- |
 | Pre-shared key (PSK)               | Password `shared` with all users / lower security |
-| Enterprise Authenitcation (802.1X) | Per-user authentication via `RADIUS` server       |
+| Enterprise Authentication (802.1X) | Per-user authentication via `RADIUS` server       |
 
 ### Wireless Antennas
 
@@ -217,8 +217,8 @@ Routing is the process of `selecting paths` in a network along which to send net
 | Directional Patch            | Low profile / Mounted to a `wall` or a mast                      |
 | bidirectional                | Two directions                                                   |
 | Yagi                         | Specific type of Directional / high signal                       |
-| `Parabolic`                  | Satellite TV / Curver dish                                       |
-| High end vs Low end          | High -> increase signal strengths / Low -> wider volume in space |
+| `Parabolic`                  | Satellite TV / Curved dish                                       |
+| High-gain vs Low-gain        | High -> longer range, narrower coverage / Low -> wider coverage, shorter range |
 
 ### AP Deployment Modes
 
@@ -239,7 +239,7 @@ Routing is the process of `selecting paths` in a network along which to send net
 | 802.3at   | PoE+                         | Enhanced PoE — up to `30W` per port                                                  |
 | 802.3bt   | PoE++                        | Up to `60W` / `100W` per port — for high-power devices                               |
 | `802.1D`  | Spanning Tree Protocol (STP) | Prevents Layer 2 loops by blocking redundant paths                                   |
-| 802.1W    | Rapid STP (RSTP)             | Faster convergence than 802.1D — replaces blocked ports quickly                      |
+| 802.1w    | Rapid STP (RSTP)             | Faster convergence than 802.1D — replaces blocked ports quickly                      |
 | `802.1Q`  | VLAN Tagging                 | Adds `4-byte` VLAN tag to Ethernet frames on trunk links                             |
 | `802.1X`  | Port-Based Authentication    | Requires credentials before network access — uses `EAP + RADIUS`                     |
 | `802.11`  | Wi-Fi (general)              | Wireless LAN standard family                                                         |
@@ -254,7 +254,7 @@ Routing is the process of `selecting paths` in a network along which to send net
 | ------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Intermediate Distribution Frame (IDF) | Floor/closet level wiring / distribute network connections closer                        |
 | Main Distribution Frame (MDF)         | Building's main termination point                                                        |
-| Demarcation point                     | Terminates the circuits at the Main Distribution Facility (MDF) at the demarcation point |
+| Demarcation point                     | Where the `provider's responsibility ends` and the customer's begins / usually near the MDF |
 
 ### Rack Considerations
 
@@ -278,7 +278,7 @@ Routing is the process of `selecting paths` in a network along which to send net
 | Component                          | Description                                                                |
 | ---------------------------------- | -------------------------------------------------------------------------- |
 | Uninterruptible power supply (UPS) | Battery backup / `Safe shutdown` software integration                      |
-| Redundant Power Supply             | Other set of UPS                                                           |
+| Redundant Power Supply             | Device has `two PSUs`, each fed from a separate A / B power source         |
 | PDU                                | Power distribution unit — distributes power in rack / 42U                  |
 |                                    | Metered PDU - provides real-time power usage data for each outlet          |
 | HVAC                               | Heating Ventilation and Air Conditioning                                   |
