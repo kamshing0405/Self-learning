@@ -10,7 +10,8 @@ const tabs = [
   { key: 'timeline', label: 'Timeline' },
   { key: 'career', label: 'Career' },
   { key: 'education', label: 'Education' },
-  { key: 'learning', label: 'Learning' },
+  // short = label used on narrow screens, where the full one does not fit
+  { key: 'learning', label: 'Projects & Notes', short: 'Projects' },
 ]
 const active = ref('timeline')
 const activeIndex = computed(() => tabs.findIndex((t) => t.key === active.value))
@@ -192,7 +193,11 @@ const slideOf = (i) => slides.value[i] || 0
             :class="['cv-seg-btn', { on: active === t.key }]"
             @click="active = t.key"
           >
-            {{ t.label }}
+            <template v-if="t.short">
+              <span class="cv-seg-full">{{ t.label }}</span>
+              <span class="cv-seg-short">{{ t.short }}</span>
+            </template>
+            <template v-else>{{ t.label }}</template>
           </button>
         </div>
 
@@ -322,7 +327,38 @@ const slideOf = (i) => slides.value[i] || 0
             </div>
           </div>
 
-          <div v-else key="learning" class="cv-box cv-panel">
+          <div v-else key="learning" class="cv-box cv-panel cv-edu">
+            <template v-if="fm.projects?.length">
+              <p class="cv-label">Projects</p>
+              <div class="cv-degrees">
+                <article v-for="(w, i) in fm.projects" :key="i" :class="['cv-box', 'cv-project', { 'has-image': w.image }]">
+                  <img v-if="w.image" class="cv-project-img" :src="withBase(w.image)" :alt="w.imageAlt || w.title" />
+                  <div>
+                    <span v-if="w.status" class="cv-tag cv-tag-education">{{ w.status }}</span>
+                    <h3 class="cv-degree-title">{{ w.title }}</h3>
+                    <p v-if="w.desc" class="cv-detail">{{ w.desc }}</p>
+                  </div>
+                  <div class="cv-project-body">
+                    <ul v-if="w.points?.length" class="cv-points">
+                      <li v-for="(pt, j) in w.points" :key="j">{{ pt }}</li>
+                    </ul>
+                    <div class="cv-project-foot">
+                      <div v-if="w.tags?.length" class="cv-chips">
+                        <span v-for="t in w.tags" :key="t" class="cv-chip">{{ t }}</span>
+                      </div>
+                      <a
+                        v-if="w.link"
+                        class="cv-btn"
+                        :href="href(w.link)"
+                        :target="isExternal(w.link) ? '_blank' : null"
+                        rel="noopener"
+                      >Visit site<span class="cv-btn-ext" aria-hidden="true">↗</span></a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <p class="cv-label">Study notes</p>
+            </template>
             <div class="cv-learning">
               <a v-for="(n, i) in fm.learning || []" :key="i" class="cv-box cv-card" :href="href(n.link)">
                 <span class="cv-card-text">
@@ -669,6 +705,18 @@ const slideOf = (i) => slides.value[i] || 0
 .cv-job-head:focus-visible {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: 2px;
+}
+
+.cv-seg-short {
+  display: none;
+}
+@media (max-width: 960px) {
+  .cv-seg-full {
+    display: none;
+  }
+  .cv-seg-short {
+    display: inline;
+  }
 }
 
 /* fade when switching tabs */
@@ -1110,6 +1158,40 @@ const slideOf = (i) => slides.value[i] || 0
   margin: 0 6px 0 0;
 }
 
+/* ---------- Projects ---------- */
+.cv-project {
+  display: grid;
+  gap: 14px 20px;
+}
+.cv-project.has-image {
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: center;
+}
+.cv-project-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+.cv-project .cv-tag {
+  min-width: 0;
+  margin-bottom: 8px;
+}
+/* points, tags and button run under both the screenshot and the title */
+.cv-project-body {
+  grid-column: 1 / -1;
+}
+.cv-project-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
 /* ---------- Learning cards: one per row ---------- */
 .cv-learning {
   display: grid;
@@ -1198,6 +1280,9 @@ const slideOf = (i) => slides.value[i] || 0
   .cv-job-detail.has-image {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+  .cv-project.has-image {
+    grid-template-columns: 1fr;
   }
   .cv-job-head {
     flex-wrap: wrap;

@@ -1,6 +1,6 @@
 ---
 # 首頁：左邊一張個人卡（姓名簡介／Personal info／Skills／Languages），
-# 右邊 Timeline / Career / Education / Learning。
+# 右邊 Timeline / Career / Education / Projects & Notes。
 # 只需要改下面嘅文字，版面喺 .vitepress/theme/HomeCV.vue。
 layout: page
 sidebar: false
@@ -9,7 +9,7 @@ pageClass: cv-home # 首頁專用背景色（.vitepress/theme/style.css）
 profile:
   name: Yuen Kam Shing (Keith)
   title: Aspiring Data Center Technician
-  summary: IT Master's student with 1.5 years of hands-on facility operations, focused on data center infrastructure.
+  summary: IT Master's student with 1.5 years of hands-on facility operations, focused on data center infrastructure. Currently in Japan, returning to Hong Kong in February 2027.
   badge: Available February 2027 # 名上面嘅小標籤，唔要就加 #
   # 簡介下面嘅其他按鈕（排喺 Download CV 後面）
   buttons:
@@ -218,6 +218,22 @@ certifications:
 planned:
   - CCNA (in progress, Feb 2027)
   - CCNP
+
+# Projects & Notes tab：上面係作品（projects），下面係筆記（learning）
+#   status = 標題上面嘅小標籤；tags = 用到嘅技術；link = 「Visit site」按鈕
+#   image  = 截圖，放入 public/image/projects/（可唔寫）
+projects:
+  - title: Ume Nihongo (梅花日語)
+    desc: JLPT learning website for Traditional Chinese speakers
+    status: Live
+    link: https://umenihongo.com
+    image: /image/projects/umenihongo.png
+    imageAlt: Home page of the Ume Nihongo website
+    points:
+      - Built and run a live site with 130+ grammar pages and 1,800+ vocabulary pages (N5–N4)
+      - Set up the domain, deployment, database, user login and audio hosting
+      - Added flashcards with spaced repetition and practice quizzes
+    tags: [Nuxt, Supabase, Vercel, Cloudflare]
 
 learning:
   - title: Data Center Operations (DCO)
